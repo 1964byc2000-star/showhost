@@ -97,7 +97,8 @@ h3{margin:0;font-size:16px;font-weight:700;line-height:1.4;text-wrap:balance}
 .more button{border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;border-radius:12px;padding:0 26px;min-height:46px;cursor:pointer;width:min(100%,320px)}
 /* shorts */
 .shorts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.sh{display:flex;flex-direction:column;color:inherit;text-decoration:none}
+.sh{display:flex;flex-direction:column;color:inherit;text-decoration:none;text-align:left;background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.vd video{max-width:100%;max-height:100%;aspect-ratio:9/16;border-radius:12px;background:#000;display:block}
 .sh .v{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:var(--soft);max-width:100%}
 .sh img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .sh h3{margin-top:10px;font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -216,6 +217,7 @@ h3{margin:0;font-size:16px;font-weight:700;line-height:1.4;text-wrap:balance}
  <p class="foot">SHOWHOST CHOI JIHYUN · BROADCAST REFERENCE</p>
 </main>
 <dialog class="lb" id="lb" aria-label="프로필 사진 보기"><div class="wrap"><img id="lbImg" alt=""></div><p class="lc" id="lbCnt"></p><button class="pv" id="lbPv" type="button" aria-label="이전 사진">‹</button><button class="nx" id="lbNx" type="button" aria-label="다음 사진">›</button><button class="x" id="lbX" type="button" aria-label="닫기">×</button></dialog>
+<dialog class="lb vd" id="vd" aria-label="숏츠 영상 보기"><div class="wrap"><video id="vdV" controls playsinline preload="none"></video></div><p class="lc" id="vdT"></p><button class="x" id="vdX" type="button" aria-label="닫기">×</button></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>{
@@ -228,7 +230,16 @@ const LIVES=[
  {id:"Urzc2uKqg4A",date:"",cat:"모델",brand:"핏블리 FITVELY",title:"헬스 모델 출연",ch:"핏블리 유튜브 채널",url:"https://www.youtube.com/live/Urzc2uKqg4A?si=WHPFjt8dmWWum5Rl",pts:["운동 콘텐츠 모델","등 운동 편"]},
 ];
 /* ▼ 숏츠 목록: {id:"영상ID", date:"2026-12-10", title:"제목", brand:"브랜드"} */
-const SHORTS=[];
+const SHORTS=[
+ {n:1,title:"반쪽 생얼 테스트",brand:"셀쥬란 · 아르네 라이브"},
+ {n:2,title:"화이트 추구미의 웃픈 사연",brand:"피부고민 라디오"},
+ {n:3,title:"정강이 하얀 줄 해결템",brand:"피부고민 라디오"},
+ {n:4,title:"신입 쇼호스트의 하루",brand:"라이브 일기"},
+ {n:5,title:"명품에 처음 눈뜨게 한 첫 번째 가방",brand:"중고명품"},
+ {n:6,title:"윤곽관리 받으러 간 날",brand:"관리 일기"},
+ {n:7,title:"중고명품 신규 셀러의 첫 라이브",brand:"라이브 일기"},
+ {n:8,title:"명품 라이브 2시간, 쇼호스트가 체크하는 것",brand:"쇼호스트 노트"},
+];
 
 const PAGE=9, PAGE_URL="https://1964byc2000-star.github.io/showhost/";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -254,7 +265,7 @@ function renderLive(){
  $("moreBtn").textContent=`더 보기 (${list.length-shown}개 남음)`;
 }
 function renderShorts(){
- $("shortGrid").innerHTML=shorts.map(v=>`<a class="sh" href="${esc(v.url||"https://www.youtube.com/shorts/"+v.id)}" target="_blank" rel="noopener noreferrer"><div class="v"><img src="${esc(v.img||"img/s_"+v.id+".jpg")}" alt="${esc(v.title)}" loading="lazy">${play}</div><h3>${esc(v.title)}</h3><p class="meta">${esc(v.brand||"")}${v.date?`<i>·</i>${esc(fmt(v.date))}`:""}</p></a>`).join("");
+ $("shortGrid").innerHTML=shorts.map((v,i)=>(v.n?`<button type="button" class="sh" data-k="${i}">`:`<a class="sh" href="${esc(v.url||"https://www.youtube.com/shorts/"+v.id)}" target="_blank" rel="noopener noreferrer">`)+`<div class="v"><img src="${esc(v.img||(v.n?"s/"+v.n+".jpg":"img/s_"+v.id+".jpg"))}" alt="${esc(v.title)}" loading="lazy">${play}</div><h3>${esc(v.title)}</h3><p class="meta">${esc(v.brand||"")}${v.date?`<i>·</i>${esc(fmt(v.date))}`:""}</p>`+(v.n?`</button>`:`</a>`)).join("");
  $("shortEmpty").hidden=shorts.length>0;
 }
 function renderHist(){
@@ -299,6 +310,12 @@ $("lb").addEventListener("keydown",e=>{if(e.key==="ArrowLeft")setPhoto(pi-1);if(
 let tx=null;$("lb").addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});
 $("lb").addEventListener("touchend",e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)setPhoto(pi+(dx<0?1:-1));tx=null});
 $("gImg").src=PHOTOS[0];
+const vd=$("vd"),vv=$("vdV");
+$("shortGrid").addEventListener("click",e=>{const b=e.target.closest("button.sh");if(!b)return;const v=shorts[+b.dataset.k];vv.poster="s/"+v.n+".jpg";vv.src="s/"+v.n+".mp4";$("vdT").textContent=v.title;vd.showModal();vv.play().catch(()=>{})});
+const vclose=()=>{vv.pause();vv.removeAttribute("src");vv.load()};
+$("vdX").addEventListener("click",()=>vd.close());
+vv.addEventListener("error",()=>{if(vd.open&&vv.getAttribute("src")){vd.close();toast("영상을 불러오지 못했어요")}});vd.addEventListener("close",vclose);
+vd.addEventListener("click",e=>{if(e.target.classList.contains("wrap"))vd.close()});
 $("cLive").textContent=lives.length; $("cShorts").textContent=shorts.length;
 renderFilters(); renderLive(); renderShorts(); renderHist();
 }</script>
