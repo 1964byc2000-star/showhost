@@ -60,6 +60,7 @@ dialog.lb::backdrop{background:rgba(12,13,18,.92)}
 .btn.pri{background:var(--ac);color:var(--on-ac);min-width:min(100%,300px)}
 .btn.sec{background:var(--bg);color:var(--ink);border-color:var(--line)}
 .btn:hover{filter:brightness(.97)}
+.ig{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
 /* tabs */
 .tabs{position:sticky;top:56px;z-index:5;background:var(--bg);margin-top:30px}
 .tabs .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
@@ -103,6 +104,9 @@ h3{margin:0;font-size:16px;font-weight:700;line-height:1.4;text-wrap:balance}
 .sh img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .sh h3{margin-top:10px;font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sh .meta{margin-top:2px}
+.sgroup+.sgroup{margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+.gh{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:17px;font-weight:700}
+.gh b{font-size:13px;font-weight:700;color:var(--ac);background:var(--ac-soft);border-radius:999px;padding:0 9px}
 .empty{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .ph{aspect-ratio:9/16;border-radius:14px;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;color:var(--mut)}
 .ph svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
@@ -139,7 +143,7 @@ h3{margin:0;font-size:16px;font-weight:700;line-height:1.4;text-wrap:balance}
  .grid{grid-template-columns:1fr}
  .shorts,.empty{grid-template-columns:repeat(2,minmax(0,1fr))}
  .ir{grid-template-columns:1fr;gap:4px}
- .btn.pri{flex:1}
+ .btn.pri{flex:1 1 100%}.btn.sec{flex:1}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
@@ -169,6 +173,7 @@ h3{margin:0;font-size:16px;font-weight:700;line-height:1.4;text-wrap:balance}
     <ul class="tags"><li>#신뢰감 있는 말투</li><li>#제품 시연</li><li>#댓글 소통</li><li>#자연스러운 진행</li></ul>
     <div class="cta">
      <a class="btn pri" href="mailto:1964byc@naver.com?subject=%EB%B0%A9%EC%86%A1%20%EC%84%AD%EC%99%B8%20%EB%AC%B8%EC%9D%98">섭외 제안하기</a>
+     <a class="btn sec" href="https://www.instagram.com/beauty__bite2/" target="_blank" rel="noopener noreferrer" aria-label="인스타그램 @beauty__bite2"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>인스타</a>
      <a class="btn sec" href="https://blog.naver.com/1964byc" target="_blank" rel="noopener noreferrer">블로그 ↗</a>
     </div>
   </div>
@@ -188,8 +193,8 @@ h3{margin:0;font-size:16px;font-weight:700;line-height:1.4;text-wrap:balance}
  </section>
 
  <section class="panel" id="shorts" role="tabpanel" aria-labelledby="t-shorts" hidden>
-  <div class="lab"><h2>숏츠 · 직접 편집한 세로 영상</h2></div>
-  <div class="shorts" id="shortGrid"></div>
+  <div class="lab"><h2>숏츠 · 직접 편집한 세로 영상</h2><div class="filters" id="sFilters"></div></div>
+  <div id="shortGrid"></div>
   <div class="empty" id="shortEmpty" hidden>
    <div class="ph"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><b>숏츠 준비 중</b><span>방송 하이라이트 · 제품 소개 편집본이 순서대로 올라옵니다.</span></div>
    <div class="ph dim" aria-hidden="true"></div><div class="ph dim" aria-hidden="true"></div><div class="ph dim" aria-hidden="true"></div>
@@ -229,18 +234,20 @@ const LIVES=[
  {id:"eDF48F1hXwI",date:"2026-11-20",cat:"뷰티",brand:"휴그로",title:"휴그로 × 셀리브스튜디오",ch:"셀리브스튜디오 · 유튜브 쇼핑 라이브",url:"https://www.youtube.com/live/eDF48F1hXwI?si=x9hw5w4aZkX1dK8d",pts:["2인 공동 진행","제품 시연 · 대본 직접 작성","실시간 댓글 응대"]},
  {id:"Urzc2uKqg4A",date:"",cat:"모델",brand:"핏블리 FITVELY",title:"헬스 모델 출연",ch:"핏블리 유튜브 채널",url:"https://www.youtube.com/live/Urzc2uKqg4A?si=WHPFjt8dmWWum5Rl",pts:["운동 콘텐츠 모델","등 운동 편"]},
 ];
-/* ▼ 숏츠 목록: {id:"영상ID", date:"2026-12-10", title:"제목", brand:"브랜드"} */
+/* ▼ 숏츠 목록: 새 영상은 맨 위에 추가. cat = 카테고리(아래 SCATS 순서대로 묶임)
+   {n:11, cat:"쇼호스트 일기", title:"제목", brand:"부제"}  → s/11.jpg · s/11.mp4 */
+const SCATS=["쇼호스트 일기","명품 소개","뷰티","피부고민 라디오"];
 const SHORTS=[
- {n:10,title:"쇼호스트가 추천하는 보부상 명품백",brand:"생로랑 루루 · 제품 소개"},
- {n:9,title:"명품/패션 신입 쇼호스트의 쇼호 일기",brand:"쇼호 일기"},
- {n:1,title:"반쪽 생얼 테스트",brand:"셀쥬란 · 아르네 라이브"},
- {n:2,title:"화이트 추구미의 웃픈 사연",brand:"피부고민 라디오"},
- {n:3,title:"정강이 하얀 줄 해결템",brand:"피부고민 라디오"},
- {n:4,title:"신입 쇼호스트의 하루",brand:"라이브 일기"},
- {n:5,title:"명품에 처음 눈뜨게 한 첫 번째 가방",brand:"중고명품"},
- {n:6,title:"윤곽관리 받으러 간 날",brand:"관리 일기"},
- {n:7,title:"중고명품 신규 셀러의 첫 라이브",brand:"라이브 일기"},
- {n:8,title:"명품 라이브 2시간, 쇼호스트가 체크하는 것",brand:"쇼호스트 노트"},
+ {n:10,cat:"명품 소개",title:"쇼호스트가 추천하는 보부상 명품백",brand:"생로랑 루루 · 제품 소개"},
+ {n:9,cat:"쇼호스트 일기",title:"명품/패션 신입 쇼호스트의 쇼호 일기",brand:"쇼호 일기"},
+ {n:1,cat:"뷰티",title:"반쪽 생얼 테스트",brand:"셀쥬란 · 아르네 라이브"},
+ {n:2,cat:"피부고민 라디오",title:"화이트 추구미의 웃픈 사연",brand:"피부고민 라디오"},
+ {n:3,cat:"피부고민 라디오",title:"정강이 하얀 줄 해결템",brand:"피부고민 라디오"},
+ {n:4,cat:"쇼호스트 일기",title:"신입 쇼호스트의 하루",brand:"라이브 일기"},
+ {n:5,cat:"명품 소개",title:"명품에 처음 눈뜨게 한 첫 번째 가방",brand:"중고명품"},
+ {n:6,cat:"뷰티",title:"윤곽관리 받으러 간 날",brand:"관리 일기"},
+ {n:7,cat:"쇼호스트 일기",title:"중고명품 신규 셀러의 첫 라이브",brand:"라이브 일기"},
+ {n:8,cat:"쇼호스트 일기",title:"명품 라이브 2시간, 쇼호스트가 체크하는 것",brand:"쇼호스트 노트"},
 ];
 
 const PAGE=9, PAGE_URL="https://1964byc2000-star.github.io/showhost/";
@@ -266,10 +273,16 @@ function renderLive(){
  $("more").hidden=list.length<=shown;
  $("moreBtn").textContent=`더 보기 (${list.length-shown}개 남음)`;
 }
+let scat="전체";
+const shCard=v=>{const i=shorts.indexOf(v);return (v.n?`<button type="button" class="sh" data-k="${i}">`:`<a class="sh" href="${esc(v.url||"https://www.youtube.com/shorts/"+v.id)}" target="_blank" rel="noopener noreferrer">`)+`<div class="v"><img src="${esc(v.img||(v.n?"s/"+v.n+".jpg":"img/s_"+v.id+".jpg"))}" alt="${esc(v.title)}" loading="lazy">${play}</div><h3>${esc(v.title)}</h3><p class="meta">${esc(v.brand||"")}${v.date?`<i>·</i>${esc(fmt(v.date))}`:""}</p>`+(v.n?`</button>`:`</a>`)};
 function renderShorts(){
- $("shortGrid").innerHTML=shorts.map((v,i)=>(v.n?`<button type="button" class="sh" data-k="${i}">`:`<a class="sh" href="${esc(v.url||"https://www.youtube.com/shorts/"+v.id)}" target="_blank" rel="noopener noreferrer">`)+`<div class="v"><img src="${esc(v.img||(v.n?"s/"+v.n+".jpg":"img/s_"+v.id+".jpg"))}" alt="${esc(v.title)}" loading="lazy">${play}</div><h3>${esc(v.title)}</h3><p class="meta">${esc(v.brand||"")}${v.date?`<i>·</i>${esc(fmt(v.date))}`:""}</p>`+(v.n?`</button>`:`</a>`)).join("");
- $("shortEmpty").hidden=shorts.length>0;
+ const order=[...SCATS,...new Set(shorts.map(v=>v.cat||"기타").filter(c=>!SCATS.includes(c)))].filter(c=>shorts.some(v=>(v.cat||"기타")===c));
+ $("sFilters").innerHTML=["전체",...order].map(c=>`<button class="f" type="button" data-c="${esc(c)}" aria-pressed="${c===scat}">${esc(c)}<b>${c==="전체"?shorts.length:shorts.filter(v=>(v.cat||"기타")===c).length}</b></button>`).join("");
+ const groups=(scat==="전체"?order:[scat]).map(c=>[c,shorts.filter(v=>(v.cat||"기타")===c)]);
+ $("shortGrid").innerHTML=groups.map(([c,list])=>`<section class="sgroup">${scat==="전체"?`<h3 class="gh">${esc(c)}<b>${list.length}</b></h3>`:""}<div class="shorts">${list.map(shCard).join("")}</div></section>`).join("");
+ $("shortEmpty").hidden=shorts.length>0;$("sFilters").hidden=shorts.length===0;
 }
+$("sFilters").addEventListener("click",e=>{const b=e.target.closest(".f");if(!b)return;scat=b.dataset.c;renderShorts()});
 function renderHist(){
  const seen=new Map();
  for(const v of lives){const k=v.ch.split(" · ")[0];if(!seen.has(k))seen.set(k,[]);seen.get(k).push(v.brand)}
