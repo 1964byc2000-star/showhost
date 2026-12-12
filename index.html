@@ -238,10 +238,10 @@ const LIVES=[
    {n:11, cat:"쇼호스트 일기", title:"제목", brand:"부제"}  → s/11.jpg · s/11.mp4 */
 const SCATS=["쇼호스트 일기","명품 소개","뷰티","피부고민 라디오"];
 const SHORTS=[
- {n:11,cat:"뷰티",title:"웨딩일기",brand:"헤어메이크업 · 드레스 피팅"},
+ {n:11,cat:"뷰티",title:"웨딩일기",brand:"헤어메이크업 · 드레스 피팅",ver:2},
  {n:10,cat:"명품 소개",title:"쇼호스트가 추천하는 보부상 명품백",brand:"생로랑 루루 · 제품 소개"},
  {n:9,cat:"쇼호스트 일기",title:"명품/패션 신입 쇼호스트의 쇼호 일기",brand:"쇼호 일기"},
- {n:1,cat:"뷰티",title:"반쪽 생얼 테스트",brand:"셀쥬란 · 아르네 라이브"},
+ {n:1,cat:"피부고민 라디오",title:"반쪽 생얼 테스트",brand:"셀쥬란 · 아르네 라이브"},
  {n:2,cat:"피부고민 라디오",title:"화이트 추구미의 웃픈 사연",brand:"피부고민 라디오"},
  {n:3,cat:"피부고민 라디오",title:"정강이 하얀 줄 해결템",brand:"피부고민 라디오"},
  {n:4,cat:"쇼호스트 일기",title:"신입 쇼호스트의 하루",brand:"라이브 일기"},
@@ -275,7 +275,7 @@ function renderLive(){
  $("moreBtn").textContent=`더 보기 (${list.length-shown}개 남음)`;
 }
 let scat="전체";
-const shCard=v=>{const i=shorts.indexOf(v);return (v.n?`<button type="button" class="sh" data-k="${i}">`:`<a class="sh" href="${esc(v.url||"https://www.youtube.com/shorts/"+v.id)}" target="_blank" rel="noopener noreferrer">`)+`<div class="v"><img src="${esc(v.img||(v.n?"s/"+v.n+".jpg":"img/s_"+v.id+".jpg"))}" alt="${esc(v.title)}" loading="lazy">${play}</div><h3>${esc(v.title)}</h3><p class="meta">${esc(v.brand||"")}${v.date?`<i>·</i>${esc(fmt(v.date))}`:""}</p>`+(v.n?`</button>`:`</a>`)};
+const shCard=v=>{const i=shorts.indexOf(v);return (v.n?`<button type="button" class="sh" data-k="${i}">`:`<a class="sh" href="${esc(v.url||"https://www.youtube.com/shorts/"+v.id)}" target="_blank" rel="noopener noreferrer">`)+`<div class="v"><img src="${esc(v.img||(v.n?"s/"+v.n+".jpg"+(v.ver?"?v="+v.ver:""):"img/s_"+v.id+".jpg"))}" alt="${esc(v.title)}" loading="lazy">${play}</div><h3>${esc(v.title)}</h3><p class="meta">${esc(v.brand||"")}${v.date?`<i>·</i>${esc(fmt(v.date))}`:""}</p>`+(v.n?`</button>`:`</a>`)};
 function renderShorts(){
  const order=[...SCATS,...new Set(shorts.map(v=>v.cat||"기타").filter(c=>!SCATS.includes(c)))].filter(c=>shorts.some(v=>(v.cat||"기타")===c));
  $("sFilters").innerHTML=["전체",...order].map(c=>`<button class="f" type="button" data-c="${esc(c)}" aria-pressed="${c===scat}">${esc(c)}<b>${c==="전체"?shorts.length:shorts.filter(v=>(v.cat||"기타")===c).length}</b></button>`).join("");
@@ -327,7 +327,7 @@ let tx=null;$("lb").addEventListener("touchstart",e=>tx=e.touches[0].clientX,{pa
 $("lb").addEventListener("touchend",e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)setPhoto(pi+(dx<0?1:-1));tx=null});
 $("gImg").src=PHOTOS[0];
 const vd=$("vd"),vv=$("vdV");
-$("shortGrid").addEventListener("click",e=>{const b=e.target.closest("button.sh");if(!b)return;const v=shorts[+b.dataset.k];vv.poster="s/"+v.n+".jpg";vv.src="s/"+v.n+".mp4";$("vdT").textContent=v.title;vd.showModal();vv.play().catch(()=>{})});
+$("shortGrid").addEventListener("click",e=>{const b=e.target.closest("button.sh");if(!b)return;const v=shorts[+b.dataset.k];const q=v.ver?"?v="+v.ver:"";vv.poster="s/"+v.n+".jpg"+q;vv.src="s/"+v.n+".mp4"+q;$("vdT").textContent=v.title;vd.showModal();vv.play().catch(()=>{})});
 const vclose=()=>{vv.pause();vv.removeAttribute("src");vv.load()};
 $("vdX").addEventListener("click",()=>vd.close());
 vv.addEventListener("error",()=>{if(vd.open&&vv.getAttribute("src")){vd.close();toast("영상을 불러오지 못했어요")}});vd.addEventListener("close",vclose);
