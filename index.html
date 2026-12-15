@@ -138,7 +138,14 @@ h3{margin:0;font-size:16px;font-weight:700;line-height:1.4;text-wrap:balance}
 .chv{border:1px solid var(--line);border-radius:16px;padding:22px}
 .chh{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.chh>div{flex:1 1 240px}
 .chh h3{font-size:20px}.chh .meta{margin-top:2px}
-.no{width:34px;height:34px;border-radius:50%;background:var(--ac);color:var(--on-ac);display:grid;place-items:center;font-weight:800;flex:none}
+.av{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;background:var(--soft)}
+.nb{display:grid;place-items:center;background:#03C75A;color:#fff;font-weight:900;font-size:24px}
+.hl{margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hl div{background:var(--ac);color:var(--on-ac);border-radius:14px;padding:14px 18px}
+.hl b{display:block;font-size:18px;font-weight:800;line-height:1.35}.hl small{display:block;font-size:12px;opacity:.85}
+.chv .box{margin-top:10px}
+.sub small{margin-left:8px;font-size:12px;font-weight:500;color:var(--mut)}
+.steps.st3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .chv .box small+b+small{margin-top:0}
 .sub{margin:34px 0 10px;font-size:17px;font-weight:700;padding-top:22px;border-top:1px solid var(--line)}
 .lead{margin:0 0 12px;color:var(--sub);font-size:14px}.lead b{color:var(--ink)}
@@ -177,8 +184,8 @@ h3{margin:0;font-size:16px;font-weight:700;line-height:1.4;text-wrap:balance}
 .steps li::before{content:counter(st);display:block;font-size:12px;font-weight:800;color:var(--ac)}
 .steps b{display:block;color:var(--ink);font-size:14px}
 .chf{margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
-@media(max-width:900px){.two,.fds{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.chv{padding:16px;border-radius:14px}.tabs .row{grid-template-columns:repeat(5,auto);overflow-x:auto;scrollbar-width:none}.tab{padding:0 10px;white-space:nowrap}.rank a{grid-template-columns:44px minmax(0,1fr)}.rx{grid-column:2}.bars.cat li{grid-template-columns:110px minmax(0,1fr) 32px}.shots{grid-auto-columns:140px}}
+@media(max-width:900px){.two,.fds,.steps.st3{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.chv{padding:16px;border-radius:14px}.tabs .row{grid-template-columns:repeat(5,auto);overflow-x:auto;scrollbar-width:none}.tab{padding:0 10px;white-space:nowrap}.rank a{grid-template-columns:44px minmax(0,1fr)}.rx{grid-column:2}.bars.cat li{grid-template-columns:110px minmax(0,1fr) 32px}.shots{grid-auto-columns:140px}.hl{grid-template-columns:1fr}.sub small{display:block;margin:2px 0 0}}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shorts,.empty{grid-template-columns:repeat(3,minmax(0,1fr))}.box{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){
  .pf{grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:start}
@@ -213,7 +220,7 @@ h3{margin:0;font-size:16px;font-weight:700;line-height:1.4;text-wrap:balance}
      <div><small>방송 시작</small><b>24.01~</b></div>
      <div><small>누적 방송</small><b>100시간+</b></div>
      <div><small>라이브 레퍼런스</small><b>50건 이상</b></div>
-     <div><small>블로그 누적 방문 · 이웃</small><b>37만+ · 2,000명+</b></div>
+     <div><small>블로그 누적 방문 · 이웃</small><b>38만+ · 2,400명+</b></div>
     </div>
     <ul class="tags"><li>#신뢰감 있는 말투</li><li>#제품 시연</li><li>#댓글 소통</li><li>#자연스러운 진행</li></ul>
     <div class="cta">
@@ -229,7 +236,7 @@ h3{margin:0;font-size:16px;font-weight:700;line-height:1.4;text-wrap:balance}
   <button class="tab" role="tab" id="t-live" aria-controls="live" aria-selected="true">라이브 방송<small id="cLive"></small></button>
   <button class="tab" role="tab" id="t-shorts" aria-controls="shorts" aria-selected="false">숏츠<small id="cShorts"></small></button>
   <button class="tab" role="tab" id="t-model" aria-controls="model" aria-selected="false">모델 이미지<small id="cModel"></small></button>
-  <button class="tab" role="tab" id="t-ch" aria-controls="ch" aria-selected="false">채널</button>
+  <button class="tab" role="tab" id="t-ch" aria-controls="ch" aria-selected="false">채널<small>2</small></button>
   <button class="tab" role="tab" id="t-info" aria-controls="info" aria-selected="false">프로필 정보</button>
  </div></nav>
 
@@ -254,13 +261,14 @@ h3{margin:0;font-size:16px;font-weight:700;line-height:1.4;text-wrap:balance}
  </section>
 
  <section class="panel" id="ch" role="tabpanel" aria-labelledby="t-ch" hidden>
-  <div class="lab"><h2>채널 · 직접 운영하는 SNS</h2></div>
-  <article class="chv" aria-labelledby="ch1">
-   <div class="chh"><span class="no" aria-hidden="true">1</span><div><h3 id="ch1">블로그 · 꿀팁한입</h3><p class="meta">네이버 블로그 · 에스테틱 · 헤어 · 메이크업 · 스킨케어 · 이너뷰티 · 2019년부터</p></div><a class="btn sec" href="https://blog.naver.com/1964byc" target="_blank" rel="noopener noreferrer">블로그 가기 ↗</a></div>
-   <div class="box"><div><small>하루 방문</small><b>2,232명</b><small>11/28~12/1 평균</small></div><div><small>누적 방문</small><b>362,694명</b><small>2019년부터</small></div><div><small>구독자</small><b>1,578명</b><small>5일 새 +267명</small></div><div><small>발행 글</small><b>429편</b><small>뷰티 351편 · 82%</small></div></div>
+  <div class="lab"><h2>채널 · 직접 운영하는 SNS</h2><div class="filters" id="chF"><button class="f" type="button" data-c="chB" aria-pressed="true">블로그</button><button class="f" type="button" data-c="chI" aria-pressed="false">인스타그램</button></div></div>
+  <article class="chv" id="chB" aria-labelledby="ch1">
+   <div class="chh"><span class="av nb" aria-hidden="true">N</span><div><h3 id="ch1">네이버 블로그 · 꿀팁한입</h3><p class="meta">에스테틱 · 헤어 · 메이크업 · 스킨케어 · 이너뷰티 · 2019년부터</p></div><a class="btn sec" href="https://blog.naver.com/1964byc" target="_blank" rel="noopener noreferrer">블로그 가기 ↗</a></div>
+   <div class="hl"><div><b>최근 글 20편, 20편 모두 검색 노출</b><small>블라이 분석 · 2026.12.15</small></div><div><b>블라이 상위 3%</b><small>블로그 지수 · 2026.12.15</small></div></div>
+   <div class="box"><div><small>하루 방문</small><b>1,912명</b><small>12/11~12/14 평균</small></div><div><small>누적 방문</small><b>386,813명</b><small>2019년부터</small></div><div><small>구독자</small><b>2,419명</b><small>12/2 1,578명 → +841명</small></div><div><small>발행 글</small><b>434편</b><small>뷰티 중심 · 82%</small></div></div>
 
-   <h4 class="sub">최근 글 11편, 11편 모두 검색 노출</h4>
-   <p class="lead">11월 27일 이후 발행한 글을 대표 키워드로 직접 검색했어요. 대표 키워드 <b>1위 3편</b> · 3위 안 6편 · 11편 모두 8위 안.</p>
+   <h4 class="sub">대표 키워드 검색 순위<small>11/27~12/1 발행 11편 · 12.02 직접 검색</small></h4>
+   <p class="lead">발행 글을 대표 키워드로 직접 검색했어요. 대표 키워드 <b>1위 3편</b> · 3위 안 6편 · 11편 모두 8위 안.</p>
    <ol class="rank"><li><a href="https://blog.naver.com/1964byc/224499338021" target="_blank" rel="noopener noreferrer"><span class="rk">6위</span><span class="pt"><b>강동구메이크업</b><small>12.01 · 강동구메이크업 소영이메이크업, 쇼호스트 방송 전 눈화장</small></span><span class="rx">공감 30 · 댓글 11</span></a></li><li><a href="https://blog.naver.com/1964byc/224498590750" target="_blank" rel="noopener noreferrer"><span class="rk r1">1위</span><span class="pt"><b>문정역복구염색</b><small>11.30 · 문정역복구염색, 그로잉살롱 문정점 극손상 탈색모 톤다운 후기</small></span><span class="rx">공감 27 · 댓글 16</span></a></li><li><a href="https://blog.naver.com/1964byc/224498056358" target="_blank" rel="noopener noreferrer"><span class="rk">3위</span><span class="pt"><b>혼바디 롤러</b><small>11.30 · 내돈내산 혼바디 롤러 EMS 마사지기 후기</small></span><span class="rx">공감 38 · 댓글 16</span></a></li><li><a href="https://blog.naver.com/1964byc/224496606295" target="_blank" rel="noopener noreferrer"><span class="rk">7위</span><span class="pt"><b>베이비캣 머스크 향수 추천</b><small>11.29 · 30대 여자 향수 추천｜머스크 덕후의 향템</small></span><span class="rx">공감 29 · 댓글 18</span></a></li><li><a href="https://blog.naver.com/1964byc/224494474507" target="_blank" rel="noopener noreferrer"><span class="rk r1">1위</span><span class="pt"><b>라이브커머스 쇼호스트 면접</b><small>11.29 · 라이브커머스 쇼호스트 면접과 합격후기</small></span><span class="rx">공감 37 · 댓글 23</span></a></li><li><a href="https://blog.naver.com/1964byc/224496178692" target="_blank" rel="noopener noreferrer"><span class="rk">8위</span><span class="pt"><b>분코다이닝 사당점</b><small>11.28 · 사당 맛집 술집 분코다이닝 사당점</small></span><span class="rx">공감 37 · 댓글 19</span></a></li><li><a href="https://blog.naver.com/1964byc/224496023713" target="_blank" rel="noopener noreferrer"><span class="rk">7위</span><span class="pt"><b>연예인에스테틱</b><small>11.28 · 연예인에스테틱 위뷰티 압구정점, 웨딩승모근관리 전후</small></span><span class="rx">공감 26 · 댓글 14</span></a></li><li><a href="https://blog.naver.com/1964byc/224494456091" target="_blank" rel="noopener noreferrer"><span class="rk">4위</span><span class="pt"><b>세라매스 델</b><small>11.28 · 세라매스 델 6개월 내돈내산｜홈 뷰티 디바이스 추천</small></span><span class="rx">공감 35 · 댓글 16</span></a></li><li><a href="https://blog.naver.com/1964byc/224494447574" target="_blank" rel="noopener noreferrer"><span class="rk">2위</span><span class="pt"><b>비욘드 바디타민 레티놀</b><small>11.27 · 비욘드 바디타민 레티놀 바디로션 내돈내산</small></span><span class="rx">공감 29 · 댓글 15</span></a></li><li><a href="https://blog.naver.com/1964byc/224494440985" target="_blank" rel="noopener noreferrer"><span class="rk">3위</span><span class="pt"><b>바로랩 복부 마사지기</b><small>11.27 · 바로랩 복부 마사지기 내돈내산｜생리통 온열 찜질기</small></span><span class="rx">공감 27 · 댓글 12</span></a></li><li><a href="https://blog.naver.com/1964byc/224494125310" target="_blank" rel="noopener noreferrer"><span class="rk r1">1위</span><span class="pt"><b>셀리뉴 퍼스트 에센스</b><small>11.27 · 셀리뉴 퍼스트 에센스 내돈내산 악건성의 1주일 레이어링 후기</small></span><span class="rx">공감 23 · 댓글 10</span></a></li></ol>
    <div class="shots" role="list" aria-label="검색 결과 화면 캡처"><a href="https://blog.naver.com/1964byc/224498590750" target="_blank" rel="noopener noreferrer"><img src="img/b/0.jpg" alt="‘문정역복구염색’ 네이버 검색 결과 화면" loading="lazy"><span>“문정역복구염색” <b>1위</b></span></a><a href="https://blog.naver.com/1964byc/224494125310" target="_blank" rel="noopener noreferrer"><img src="img/b/1.jpg" alt="‘셀리뉴 퍼스트 에센스’ 네이버 검색 결과 화면" loading="lazy"><span>“셀리뉴 퍼스트 에센스” <b>1위</b></span></a><a href="https://blog.naver.com/1964byc/224494474507" target="_blank" rel="noopener noreferrer"><img src="img/b/2.jpg" alt="‘쇼호스트 면접 후기’ 네이버 검색 결과 화면" loading="lazy"><span>“쇼호스트 면접 후기” <b>1위</b></span></a><a href="https://blog.naver.com/1964byc/224494447574" target="_blank" rel="noopener noreferrer"><img src="img/b/3.jpg" alt="‘비욘드 바디타민 레티놀’ 네이버 검색 결과 화면" loading="lazy"><span>“비욘드 바디타민 레티놀” <b>2위</b></span></a><a href="https://blog.naver.com/1964byc/224498056358" target="_blank" rel="noopener noreferrer"><img src="img/b/4.jpg" alt="‘혼바디 롤러’ 네이버 검색 결과 화면" loading="lazy"><span>“혼바디 롤러” <b>3위</b></span></a><a href="https://blog.naver.com/1964byc/224494440985" target="_blank" rel="noopener noreferrer"><img src="img/b/5.jpg" alt="‘바로랩 복부 마사지기’ 네이버 검색 결과 화면" loading="lazy"><span>“바로랩 복부 마사지기” <b>3위</b></span></a><a href="https://blog.naver.com/1964byc/224494456091" target="_blank" rel="noopener noreferrer"><img src="img/b/6.jpg" alt="‘세라매스 델’ 네이버 검색 결과 화면" loading="lazy"><span>“세라매스 델” <b>4위</b></span></a><a href="https://blog.naver.com/1964byc/224499338021" target="_blank" rel="noopener noreferrer"><img src="img/b/7.jpg" alt="‘강동구메이크업’ 네이버 검색 결과 화면" loading="lazy"><span>“강동구메이크업” <b>6위</b></span></a></div>
    <p class="note">2026.12.02 네이버 모바일 통합검색(비로그인) 화면 · 빨간 테두리가 꿀팁한입 글 · 누르면 해당 글로 이동</p>
@@ -270,7 +278,7 @@ h3{margin:0;font-size:16px;font-weight:700;line-height:1.4;text-wrap:balance}
     <div><p class="ct">월별 글당 평균 공감<small>2026년 5~11월</small></p><ul class="bars"><li><span class="bl">5월</span><span class="bt"><i style="width:8.0%"></i></span><span class="bv">1.8</span><small>글 47편 · 댓글 평균 0.9</small></li><li><span class="bl">6월</span><span class="bt"><i style="width:6.6%"></i></span><span class="bv">1.5</span><small>글 20편 · 댓글 평균 1</small></li><li><span class="bl">7월</span><span class="bt"><i style="width:8.0%"></i></span><span class="bv">1.8</span><small>글 32편 · 댓글 평균 0.9</small></li><li><span class="bl">8월</span><span class="bt"><i style="width:9.3%"></i></span><span class="bv">2.1</span><small>글 20편 · 댓글 평균 1.3</small></li><li><span class="bl">9월</span><span class="bt"><i style="width:6.2%"></i></span><span class="bv">1.4</span><small>글 14편 · 댓글 평균 0.2</small></li><li><span class="bl">10월</span><span class="bt"><i style="width:16.4%"></i></span><span class="bv">3.7</span><small>글 38편 · 댓글 평균 1.6</small></li><li class=hi><span class="bl">11월</span><span class="bt"><i style="width:100.0%"></i></span><span class="bv">22.6</span><small>글 39편 · 댓글 평균 10.8</small></li></ul><p class="lead">10월 3.7개 → 11월 22.6개, <b>약 6배</b>. 11월 뷰티 중심으로 블로그를 재정비했어요.</p></div>
     <div><p class="ct">뷰티 인플루언서 313곳과 비교<small>최근 22편 평균 vs 인플루언서 가운데 값</small></p>
      <dl class="vs"><div><dt>글당 공감</dt><dd><b>29.2개</b><span>가운데 값 6.5개</span></dd></div><div><dt>글당 댓글 (답글 포함)</dt><dd><b>14.4개</b><span>가운데 값 1개</span></dd></div></dl>
-     <p class="ct" style="margin-top:22px">카테고리별 글 수<small>전체 429편</small></p><ul class="bars cat"><li><span class="bl">에스테틱·윤곽</span><span class="bt"><i style="width:100.0%"></i></span><span class="bv">132</span></li><li><span class="bl">뷰티 꿀팁·체험</span><span class="bt"><i style="width:78.8%"></i></span><span class="bv">104</span></li><li><span class="bl">스킨케어·헤어</span><span class="bt"><i style="width:71.2%"></i></span><span class="bv">94</span></li><li><span class="bl">맛집</span><span class="bt"><i style="width:47.0%"></i></span><span class="bv">62</span></li><li><span class="bl">이너뷰티·체형</span><span class="bt"><i style="width:15.9%"></i></span><span class="bv">21</span></li><li><span class="bl">쇼호스트 일기·커리어·여행</span><span class="bt"><i style="width:12.1%"></i></span><span class="bv">16</span></li></ul></div>
+     <p class="ct" style="margin-top:22px">카테고리별 글 수<small>12.02 기준 429편</small></p><ul class="bars cat"><li><span class="bl">에스테틱·윤곽</span><span class="bt"><i style="width:100.0%"></i></span><span class="bv">132</span></li><li><span class="bl">뷰티 꿀팁·체험</span><span class="bt"><i style="width:78.8%"></i></span><span class="bv">104</span></li><li><span class="bl">스킨케어·헤어</span><span class="bt"><i style="width:71.2%"></i></span><span class="bv">94</span></li><li><span class="bl">맛집</span><span class="bt"><i style="width:47.0%"></i></span><span class="bv">62</span></li><li><span class="bl">이너뷰티·체형</span><span class="bt"><i style="width:15.9%"></i></span><span class="bv">21</span></li><li><span class="bl">쇼호스트 일기·커리어·여행</span><span class="bt"><i style="width:12.1%"></i></span><span class="bv">16</span></li></ul></div>
    </div>
 
    <h4 class="sub">분야별 대표 글</h4>
@@ -280,14 +288,24 @@ h3{margin:0;font-size:16px;font-weight:700;line-height:1.4;text-wrap:balance}
    <ol class="steps"><li><b>문의</b>메일로 제품·매장 소개와 일정</li><li><b>가이드 확인</b>필수 키워드·마감·수정 횟수 합의</li><li><b>방문 · 사용</b>직접 체험하고 사진 촬영</li><li><b>발행</b>맨 위 협찬 표기, 대표 키워드 제목</li><li><b>7일 노출 리포트</b>검색 순위 캡처와 반응 수치 공유</li></ol>
    <p class="note">네이버 클립(숏폼), 글·사진 2차 활용은 별도 협의 · 문의 1964byc@naver.com</p>
 
-   <div class="chf"><a class="lnk" href="blog.pdf" target="_blank" rel="noopener">블로그 포트폴리오 PDF ↗</a><p class="note">수치 기준일 2026.12.02 · 글 수·공감·댓글은 공개 글 목록, 방문자·구독자는 블로그 공개 수치 기준 · 검색 순위는 시점·위치에 따라 달라질 수 있음 · 인플루언서 비교는 2026.11 직접 조사(네이버 공식 통계 아님)</p></div>
+   <div class="chf"><a class="lnk" href="blog.pdf" target="_blank" rel="noopener">블로그 포트폴리오 PDF ↗</a><p class="note">방문·구독자·글 수는 2026.12.15 블로그 공개 수치 · 검색 순위·공감·댓글·카테고리는 2026.12.02 기준 · 검색 순위는 시점·위치에 따라 달라질 수 있음 · 인플루언서 비교는 2026.11 직접 조사(네이버 공식 통계 아님)</p></div>
+  </article>
+  <article class="chv" id="chI" aria-labelledby="ch2" hidden>
+   <div class="chh"><img class="av" src="img/ig.jpg" alt="" aria-hidden="true"><div><h3 id="ch2">인스타그램 · 뷰티 꿀팁한입</h3><p class="meta">@beauty__bite2 · 뷰티 · 명품 소개 · 쇼호스트 일기 · 피부고민 라디오</p></div><a class="btn sec" href="https://www.instagram.com/beauty__bite2/" target="_blank" rel="noopener noreferrer">인스타 가기 ↗</a></div>
+   <div class="box"><div><small>팔로워</small><b>466명</b><small>2026.12.15</small></div><div><small>게시물</small><b>7개</b><small>2026.12.15</small></div><div><small>콘텐츠</small><b>숏폼 · 릴스</b><small>직접 촬영 · 편집</small></div><div><small>연결 채널</small><b>블로그</b><small>같은 이름 ‘꿀팁한입’</small></div></div>
+   <h4 class="sub">이렇게 활용해요</h4>
+   <ol class="steps st3"><li><b>방송 전</b>판매 상품을 미리 알리고 방송 알림으로 재방문 유도</li><li><b>방송 후</b>발색 · 시연 구간을 숏폼 · 릴스로 다시 편집해 재발행</li><li><b>블로그와 함께</b>방송 종료 후 제품 소개 콘텐츠를 블로그 리뷰로도 재발행</li></ol>
+   <h4 class="sub">직접 편집한 세로 영상</h4>
+   <p class="lead">뷰티 · 명품 소개 · 쇼호스트 일기 · 피부고민 라디오 영상은 숏츠 탭에서 바로 볼 수 있어요.</p>
+   <div class="cta" style="margin-top:0"><button class="btn sec" type="button" id="goShorts">숏츠 탭에서 보기</button><a class="btn sec" href="https://www.instagram.com/beauty__bite2/" target="_blank" rel="noopener noreferrer">@beauty__bite2 ↗</a></div>
+   <p class="note">팔로워 · 게시물 수는 2026.12.15 인스타그램 공개 프로필 기준</p>
   </article>
  </section>
  <section class="panel" id="info" role="tabpanel" aria-labelledby="t-info" hidden>
   <dl class="info">
    <div class="ir"><dt>방송 분야</dt><dd><div class="chipline"><span>명품</span><span>잡화</span><span>주얼리</span><span>패션</span><span>뷰티</span></div></dd></div>
    <div class="ir"><dt>방송 이력</dt><dd id="hist"></dd></div>
-   <div class="ir"><dt>활동</dt><dd><p>라이브커머스 쇼호스트<small>24.01~</small></p><p>네이버 뷰티 블로그 인플루언서<small>누적 방문 37만+ · 이웃 2,000명 이상</small></p></dd></div>
+   <div class="ir"><dt>활동</dt><dd><p>라이브커머스 쇼호스트<small>24.01~</small></p><p>네이버 뷰티 블로그 인플루언서<small>누적 방문 38만+ · 이웃 2,400명 이상</small></p></dd></div>
    <div class="ir"><dt>강점</dt><dd><p>신뢰감 있는 말투 · 제품 시연 · 댓글 소통 · 자연스러운 진행</p></dd></div>
    <div class="ir"><dt>포트폴리오</dt><dd><p><a class="lnk" href="portfolio.pdf" target="_blank" rel="noopener">쇼호스트 포트폴리오 PDF ↗</a></p></dd></div>
    <div class="ir"><dt>연락처</dt><dd><p><span id="em">1964byc@naver.com</span><button class="mini" id="cp" type="button">복사</button></p></dd></div>
@@ -393,6 +411,8 @@ const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTi
 const copy=(txt,msg)=>{try{navigator.clipboard.writeText(txt).then(()=>toast(msg),()=>toast(txt))}catch(e){toast(txt)}};
 const share=()=>{if(navigator.share)navigator.share({title:"쇼호스트 최지현 방송 레퍼런스",url:PAGE_URL}).catch(()=>{});else copy(PAGE_URL,"링크를 복사했어요")};
 $("shareBtn").addEventListener("click",share);$("shareTop").addEventListener("click",share);
+$("chF").addEventListener("click",e=>{const b=e.target.closest(".f");if(!b)return;for(const x of $("chF").children){const on=x===b;x.setAttribute("aria-pressed",on);$(x.dataset.c).hidden=!on}});
+$("goShorts").addEventListener("click",()=>openTab($("t-shorts")));
 $("cp").addEventListener("click",()=>copy($("em").textContent,"이메일을 복사했어요"));
 
 /* ▼ 프로필 사진: img/photoN.jpg 추가 후 여기에 한 줄 */
