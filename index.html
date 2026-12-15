@@ -429,7 +429,7 @@ $("goShorts").addEventListener("click",()=>openTab($("t-shorts")));
 $("cp").addEventListener("click",()=>copy($("em").textContent,"이메일을 복사했어요"));
 
 /* ▼ 프로필 사진: img/photoN.jpg 추가 후 여기에 한 줄 */
-const PHOTOS=["img/photo1.jpg","img/photo2.jpg","img/photo3.jpg","img/photo5.jpg"];
+const PHOTOS=["img/photo1.jpg","img/photo2.jpg","img/photo3.jpg","img/photo5.jpg","img/photo6.jpg"];
 let pi=0;
 const setPhoto=i=>{pi=(i+PHOTOS.length)%PHOTOS.length;$("gImg").src=PHOTOS[pi];$("gImg").alt=`쇼호스트 최지현 프로필 사진 ${pi+1}`; if($("lb").open){$("lbImg").src=PHOTOS[pi];$("lbImg").alt=`프로필 사진 ${pi+1}`;$("lbCnt").textContent=`${pi+1} / ${PHOTOS.length}`}};
 $("mGrid").innerHTML=PHOTOS.map((u,i)=>`<button type="button" data-i="${i}" aria-label="모델 이미지 ${i+1} 크게 보기"><img src="${esc(u)}" alt="쇼호스트 최지현 모델 이미지 ${i+1}" loading="lazy"></button>`).join("");
