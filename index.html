@@ -248,7 +248,7 @@ h3{margin:0;font-size:16px;font-weight:700;line-height:1.4;text-wrap:balance}
  </div></nav>
 
  <section class="panel" id="live" role="tabpanel" aria-labelledby="t-live">
-  <div class="lab"><h2>영상 · 최신순</h2><div class="filters" id="filters"></div></div>
+  <div class="lab"><h2>영상 · 카테고리별</h2><div class="filters" id="filters"></div></div>
   <div class="grid" id="grid"></div>
   <div class="more" id="more" hidden><button type="button" id="moreBtn">더 보기</button></div>
  </section>
@@ -337,6 +337,7 @@ h3{margin:0;font-size:16px;font-weight:700;line-height:1.4;text-wrap:balance}
 <script>{
 /* ▼ 라이브 방송 목록: 새 방송은 맨 위에 한 줄 추가 (date 기준 자동 정렬) */
 const LIVES=[
+ {id:"uNKCK_Sosv8",img:"img/uNKCK_Sosv8.jpg?v=1",date:"2026-12-29",cat:"명품",brand:"백여사",title:"100% 정품 중고명품 라이브",ch:"중고명품 백여사 · 유튜브 라이브",url:"https://www.youtube.com/live/uNKCK_Sosv8?si=GO08fLIX3fDNq5y1",dur:"1:59:05",pts:["디올 · 티파니 등","100% 정품 중고명품 판매","약 2시간 진행"]},
  {id:"KNEFntFus78",img:"img/KNEFntFus78.jpg?v=4",date:"2026-12-28",cat:"명품",brand:"신김캡쳐",title:"중고명품 정품감정 라이브",ch:"신김캡쳐 · 유튜브 라이브",url:"https://www.youtube.com/live/KNEFntFus78",dur:"1:50:55",pts:["발렌시아가 · 루이비통 · 생로랑 · 디올 등","정품감정서 지급 안내","약 1시간 50분 진행"]},
  {id:"R_k-aOijAwY",img:"img/R_k-aOijAwY.jpg?v=3",date:"2026-12-13",cat:"명품",brand:"백여사",title:"중고명품 정품감정 라이브",ch:"중고명품 백여사 · 유튜브 라이브",url:"https://www.youtube.com/live/R_k-aOijAwY?si=gXO06USKQZX6RMo9",dur:"2:02:51",pts:["샤넬 · 에르메스 · 까르띠에 · 그라프 등","정품감정서 지급 안내","약 2시간 진행"]},
  {id:"WOKMQWQMP0A",img:"img/WOKMQWQMP0A.jpg?v=2",date:"2026-12-08",cat:"명품",brand:"백여사",title:"중고명품 정품감정 라이브",ch:"중고명품 백여사 · 유튜브 라이브",url:"https://www.youtube.com/live/WOKMQWQMP0A?si=GX9kMYdh6EVVV0HY",dur:"1:57:50",pts:["샤넬 · 에르메스 · 루이비통 · 디올 등","정품감정서 지급 안내","약 2시간 진행"]},
@@ -384,7 +385,7 @@ $("offerBtn").addEventListener("click",()=>{const b=$("offerBox"),open=b.hidden;
 $("offerCopy").addEventListener("click",()=>{const m=$("offerMail").textContent;const done=()=>{$("offerCopy").textContent="복사됨 ✓";setTimeout(()=>$("offerCopy").textContent="주소 복사",1600)};(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(done,()=>{const r=document.createRange();r.selectNodeContents($("offerMail"));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy");done()})});
 let cat="전체", shown=PAGE;
 
-const card=(v,i)=>`<a class="card" href="${esc(url(v))}" target="_blank" rel="noopener noreferrer"><div class="th"><img src="${esc(img(v))}" alt="${esc(v.brand)} 방송 화면" loading="lazy">${play}<span class="badge">${i===0&&cat==="전체"?'<span class="nw">NEW</span>':""}<span>${esc(v.cat)}</span></span>${v.dur?`<span class="dur">${esc(v.dur)}</span>`:""}</div><div class="bd"><p class="meta">${esc(v.brand)}${v.date?`<i>·</i>${esc(fmt(v.date))}`:""}</p><h3>${esc(v.title)}</h3><p class="meta">${esc(v.ch)}</p><ul class="pts">${(v.pts||[]).map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div></a>`;
+const card=(v,i)=>`<a class="card" href="${esc(url(v))}" target="_blank" rel="noopener noreferrer"><div class="th"><img src="${esc(img(v))}" alt="${esc(v.brand)} 방송 화면" loading="lazy">${play}<span class="badge">${v===lives[0]&&cat==="전체"?'<span class="nw">NEW</span>':""}<span>${esc(v.cat)}</span></span>${v.dur?`<span class="dur">${esc(v.dur)}</span>`:""}</div><div class="bd"><p class="meta">${esc(v.brand)}${v.date?`<i>·</i>${esc(fmt(v.date))}`:""}</p><h3>${esc(v.title)}</h3><p class="meta">${esc(v.ch)}</p><ul class="pts">${(v.pts||[]).map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div></a>`;
 
 function renderFilters(){
  const cats=["전체",...new Set(lives.map(v=>v.cat))];
@@ -392,6 +393,13 @@ function renderFilters(){
 }
 function renderLive(){
  const list=cat==="전체"?lives:lives.filter(v=>v.cat===cat);
+ if(cat==="전체"){
+  const LORD=["명품","뷰티"],cs=[...new Set(lives.map(v=>v.cat))].sort((a,b)=>{const ia=LORD.indexOf(a),ib=LORD.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)});
+  $("grid").className="";
+  $("grid").innerHTML=cs.map(c=>{const l=lives.filter(v=>v.cat===c);return `<section class="sgroup"><h3 class="gh">${esc(c)}<b>${l.length}</b></h3><div class="grid">${l.map(card).join("")}</div></section>`}).join("");
+  $("more").hidden=true;return;
+ }
+ $("grid").className="grid";
  $("grid").innerHTML=list.slice(0,shown).map(card).join("");
  $("more").hidden=list.length<=shown;
  $("moreBtn").textContent=`더 보기 (${list.length-shown}개 남음)`;
