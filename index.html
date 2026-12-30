@@ -240,6 +240,13 @@ body{background:linear-gradient(180deg,light-dark(#FBF7F5,#17141A) 0,var(--bg) 5
 .sh .v{border-radius:14px;box-shadow:0 12px 28px -22px rgba(60,30,45,.55)}
 .cta .pf2{min-width:min(100%,180px)}
 .sns{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}.sns .btn{min-height:40px;padding:0 16px;font-size:14px;font-weight:600;border-radius:10px;color:var(--sub)}
+.tabs{padding:8px 0;background:color-mix(in srgb,var(--bg) 90%,transparent)}
+.tabs .row{background:var(--tag);border:0;border-radius:16px;padding:5px;gap:4px}
+.tab{border:0;margin:0;border-radius:12px;min-height:46px;color:var(--sub);transition:background .15s,color .15s,box-shadow .15s}
+.tab:hover{color:var(--ink);background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(40,20,30,.08),0 6px 16px -8px rgba(80,40,55,.35);border:0}
+.tab[aria-selected=true] small{color:var(--ac)}
+@media(max-width:640px){.tabs .row{border-radius:14px;padding:4px}.tab{min-height:42px;padding:0 12px}}
 </style></head><body>
 <header class="bar"><div class="in">
  <span class="logo" aria-hidden="true">LIVE</span>
