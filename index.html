@@ -75,6 +75,7 @@ dialog.lb::backdrop{background:rgba(12,13,18,.92)}
 .panel{padding-top:22px}
 .lab{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-bottom:14px}
 .lab h2{margin:0;font-size:14px;font-weight:600;color:var(--mut)}
+.ytabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:22px;overflow-x:auto;scrollbar-width:none}.ytabs .f{border:0;border-radius:0;background:none;color:var(--mut);min-height:46px;padding:0 18px;font-size:15px;font-weight:600;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}.ytabs .f:hover{color:var(--ink);background:none}.ytabs .f[aria-pressed=true]{background:none;color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}.ytabs .f b{font-size:12px;color:var(--ac);margin-left:5px}.ytabs .f[aria-pressed=true] b{opacity:1;color:var(--ac)}
 .filters{display:flex;flex-wrap:wrap;gap:6px}
 .f{border:1px solid var(--line);background:var(--bg);color:var(--sub);border-radius:999px;padding:0 14px;min-height:36px;font-size:13px;font-weight:600;cursor:pointer}
 .f b{margin-left:4px;font-weight:600;color:var(--mut)}
@@ -251,7 +252,7 @@ h3{margin:0;font-size:16px;font-weight:700;line-height:1.4;text-wrap:balance}
  </div></nav>
 
  <section class="panel" id="live" role="tabpanel" aria-labelledby="t-live">
-  <div class="lab"><h2>영상 · 카테고리별</h2><div class="filters" id="filters"></div></div>
+  <div class="ytabs" id="filters" role="tablist" aria-label="방송 카테고리"></div>
   <div class="grid" id="grid"></div>
   <div class="more" id="more" hidden><button type="button" id="moreBtn">더 보기</button></div>
  </section>
@@ -319,6 +320,8 @@ h3{margin:0;font-size:16px;font-weight:700;line-height:1.4;text-wrap:balance}
  <section class="panel" id="info" role="tabpanel" aria-labelledby="t-info" hidden>
   <dl class="info">
    <div class="ir"><dt>방송 분야</dt><dd><div class="chipline"><span>명품</span><span>잡화</span><span>주얼리</span><span>패션</span><span>뷰티</span></div></dd></div>
+   <div class="ir"><dt>뷰티</dt><dd><p>극건성 · 17호 봄웜 라이트</p></dd></div>
+   <div class="ir"><dt>패션</dt><dd><p>추구미 고급 · 세련</p></dd></div>
    <div class="ir"><dt>방송 이력</dt><dd id="hist"></dd></div>
    <div class="ir"><dt>활동</dt><dd><p>라이브커머스 쇼호스트<small>24.01~</small></p><p>네이버 뷰티 블로그 인플루언서<small>누적 방문 41만+ · 이웃 3,100명 이상</small></p></dd></div>
    <div class="ir"><dt>강점</dt><dd><p>신뢰감 있는 말투 · 제품 시연 · 댓글 소통 · 자연스러운 진행</p></dd></div>
