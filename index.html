@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>최지현 방송 레퍼런스</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* VOICE: 캐스팅 플랫폼의 쇼호스트 프로필. 담백하고 정돈된 톤
@@ -247,6 +248,25 @@ body{background:linear-gradient(180deg,light-dark(#FBF7F5,#17141A) 0,var(--bg) 5
 .tab[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(40,20,30,.08),0 6px 16px -8px rgba(80,40,55,.35);border:0}
 .tab[aria-selected=true] small{color:var(--ac)}
 @media(max-width:640px){.tabs .row{border-radius:14px;padding:4px}.tab{min-height:42px;padding:0 12px}}
+
+/* pretty v2 */
+.pf{position:relative;margin-top:14px;padding:26px;border-radius:28px;background:radial-gradient(120% 140% at 100% 0,light-dark(#FBE9F0,#2A1C24) 0,transparent 55%),radial-gradient(90% 120% at 0 100%,light-dark(#F6EEE8,#211C1A) 0,transparent 60%),var(--bg);border:1px solid var(--line);box-shadow:0 30px 60px -45px rgba(90,40,60,.45)}
+.kind{display:inline-block;padding:3px 12px;border-radius:999px;background:var(--ac-soft);font-size:13px;letter-spacing:.3px}
+.name{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:10px}
+.name .en{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:26px;letter-spacing:0;color:var(--ac)}
+.pf .box{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:16px 4px;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(6px)}
+.pf .box>div{padding:0 14px;border-left:1px solid var(--line)}.pf .box>div:first-child{border-left:0}
+.pf .box small{font-size:12px;letter-spacing:.2px}
+.pf .box b{font-size:18px;margin-top:4px;letter-spacing:-.5px;white-space:nowrap}
+.main{border-radius:22px}
+.ghen{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:22px;color:var(--ac);letter-spacing:0;margin-right:2px}
+.lcol .gh{padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:-8px}
+.card{transition:transform .25s}.card:hover{transform:translateY(-3px)}
+.pts li{background:transparent;border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+.badge span{backdrop-filter:blur(6px)}
+.share{background:linear-gradient(120deg,var(--ac-soft),light-dark(#F7F1EC,#211C1A));border:1px solid var(--line)}
+.foot{font-family:"Cormorant Garamond",serif;font-style:italic;letter-spacing:1px}
+@media(max-width:760px){.pf{padding:18px;border-radius:22px}.pf .box{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}.pf .box>div:nth-child(3){border-left:0}}
 </style></head><body>
 <header class="bar"><div class="in">
  <span class="logo" aria-hidden="true">LIVE</span>
@@ -261,7 +281,7 @@ body{background:linear-gradient(180deg,light-dark(#FBF7F5,#17141A) 0,var(--bg) 5
   </div>
   <div>
    <p class="kind">뷰티/패션(주얼리) 전문 쇼호스트</p>
-   <p class="name">최지현</p>
+   <p class="name">최지현<span class="en">Choi Ji hyun</span></p>
    <p class="tagline">홈쇼핑 대졸공채에서 쇼호스트까지, 신뢰를 전하고 실제 매출을 만드는 쇼호스트</p>
   </div>
   <div class="wide">
@@ -400,6 +420,7 @@ const SCATS=["뷰티","명품 소개","쇼호스트 일기","헬스 채널 출�
 const SHORTS=[
  {n:31,cat:"명품 소개",title:"쇼호스트의 스커트 문의 폭주한 날",brand:"쇼호스트 방송 요약 (2026.12.29)"},
  {n:30,cat:"명품 소개",title:"쇼호스트의 겨울 방송룩 코디북",brand:"쇼호스트 방송 요약 (2026.12.29)"},
+ {n:32,cat:"쇼호스트 일기",title:"명품/패션 신입 쇼호스트의 쇼호 일기 5편",brand:"출근 · 방송 · 퇴근 · 운동 (2026.12.29)"},
  {n:29,cat:"쇼호스트 일기",title:"명품/패션 신입 쇼호스트의 쇼호 일기 4편",brand:"출근 · 방송 준비 · 퇴근길 · 관리 (2026.12.28)"},
  {n:27,cat:"명품 소개",title:"쇼호스트의 세련된 스카프 코디법 추천",brand:"쇼호스트 방송 요약 (2026.12.28)",ver:7},
  {n:26,cat:"명품 소개",title:"쇼호스트의 현실 새해 다이어트 후기",brand:"쇼호스트 방송 요약 (2026.12.28)",ver:7},
@@ -445,7 +466,7 @@ function renderLive(){
  if(cat==="전체"){
   const LORD=["명품","뷰티"],cs=[...new Set(lives.map(v=>v.cat))].sort((a,b)=>{const ia=LORD.indexOf(a),ib=LORD.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)});
   $("grid").className="lcols";
-  $("grid").innerHTML=cs.map(c=>{const l=lives.filter(v=>v.cat===c);return `<section class="lcol"><h3 class="gh">${esc(c)}<b>${l.length}</b></h3>${l.map(card).join("")}</section>`}).join("");
+  $("grid").innerHTML=cs.map(c=>{const l=lives.filter(v=>v.cat===c);const EN={"명품":"Luxury","뷰티":"Beauty","모델":"Model","패션":"Fashion"};return `<section class="lcol"><h3 class="gh">${EN[c]?`<i class="ghen">${EN[c]}</i>`:""}${esc(c)}<b>${l.length}</b></h3>${l.map(card).join("")}</section>`}).join("");
   $("more").hidden=true;return;
  }
  $("grid").className="grid";
