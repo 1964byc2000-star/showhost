@@ -75,7 +75,6 @@ dialog.lb::backdrop{background:rgba(12,13,18,.92)}
 .panel{padding-top:22px}
 .lab{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-bottom:14px}
 .lab h2{margin:0;font-size:14px;font-weight:600;color:var(--mut)}
-.ytabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:22px;overflow-x:auto;scrollbar-width:none}.ytabs .f{border:0;border-radius:0;background:none;color:var(--mut);min-height:46px;padding:0 18px;font-size:15px;font-weight:600;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}.ytabs .f:hover{color:var(--ink);background:none}.ytabs .f[aria-pressed=true]{background:none;color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}.ytabs .f b{font-size:12px;color:var(--ac);margin-left:5px}.ytabs .f[aria-pressed=true] b{opacity:1;color:var(--ac)}
 .filters{display:flex;flex-wrap:wrap;gap:6px}
 .f{border:1px solid var(--line);background:var(--bg);color:var(--sub);border-radius:999px;padding:0 14px;min-height:36px;font-size:13px;font-weight:600;cursor:pointer}
 .f b{margin-left:4px;font-weight:600;color:var(--mut)}
@@ -92,7 +91,7 @@ dialog.lb::backdrop{background:rgba(12,13,18,.92)}
 .dur{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.75);color:#fff;font-size:12px;font-weight:600;padding:1px 7px;border-radius:6px;font-variant-numeric:tabular-nums}
 .badge{position:absolute;left:10px;top:10px;display:flex;gap:5px}
 .badge span{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:rgba(255,255,255,.95);color:#191B22}
-.badge .nw{background:#5566EE;color:#fff}
+.badge .nw{background:#A3456A;color:#fff}
 .bd{padding:12px 2px 0;display:flex;flex-direction:column;gap:2px}
 .meta{margin:0;font-size:13px;color:var(--mut)}
 .meta i{font-style:normal;margin:0 5px;opacity:.6}
@@ -207,6 +206,38 @@ h3{margin:0;font-size:16px;font-weight:700;line-height:1.4;text-wrap:balance}
  .btn.pri{flex:1 1 100%}.btn.sec{flex:1}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* refresh 2026.12.30: 웜 아이보리 · 모브 로즈, 유튜브식 칩 */
+:root{--bg:light-dark(#FFFFFF,#141214);--soft:light-dark(#F8F5F3,#1E1B1D);--ink:light-dark(#1E1A1C,#F2EEF0);--sub:light-dark(#4F4749,#CFC6C9);--mut:light-dark(#7A7073,#A39A9D);
+--line:light-dark(#EEE8E5,#2E292B);--ac:light-dark(#A3456A,#E48FB0);--on-ac:light-dark(#FFFFFF,#1A1216);--ac-soft:light-dark(#F9EDF2,#3A2430);--tag:light-dark(#F3EFED,#262224)}
+body{background:linear-gradient(180deg,light-dark(#FBF7F5,#17141A) 0,var(--bg) 520px)}
+.bar{background:color-mix(in srgb,var(--bg) 88%,transparent);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.logo{color:var(--ac)}
+.main{border-radius:20px;box-shadow:0 18px 40px -22px rgba(80,40,55,.45)}
+.kind{letter-spacing:.2px}
+.name{font-size:34px;letter-spacing:-1px}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px -24px rgba(80,40,55,.5)}
+.box b{font-size:18px;color:var(--ink)}
+.tags li{background:var(--ac-soft);color:var(--ac);font-weight:600}
+.btn.pri{background:linear-gradient(135deg,#B24F77,#8E3A5C);box-shadow:0 10px 24px -12px rgba(163,69,106,.7)}
+.btn.sec{border-color:var(--line);background:var(--bg)}
+.tabs{background:transparent;backdrop-filter:blur(10px)}
+.tab[aria-selected=true]{border-bottom-color:var(--ac);color:var(--ink)}
+.tab small{color:var(--ac)}
+/* YouTube chips */
+.filters,.ytabs{display:flex;gap:10px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.ytabs{margin-bottom:24px}
+.f{border:0;border-radius:8px;background:var(--tag);color:var(--ink);min-height:32px;padding:0 12px;font-size:14px;font-weight:500;white-space:nowrap;transition:background .15s}
+.f:hover{background:light-dark(#E5E0DD,#332D30)}
+.f b{margin-left:4px;font-weight:500;color:var(--mut);font-size:13px}
+.f[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.f[aria-pressed=true] b{color:inherit;opacity:.65}
+/* cards */
+.th{border-radius:14px;box-shadow:0 12px 28px -22px rgba(60,30,45,.55)}
+.card:hover .th{box-shadow:0 18px 36px -20px rgba(60,30,45,.6)}
+.lcol .gh{border-bottom:0;padding-bottom:0;margin-bottom:-10px;font-size:18px;letter-spacing:-.4px}
+.gh b{background:var(--ac-soft);color:var(--ac)}
+.sh .v{border-radius:14px;box-shadow:0 12px 28px -22px rgba(60,30,45,.55)}
 </style></head><body>
 <header class="bar"><div class="in">
  <span class="logo" aria-hidden="true">LIVE</span>
@@ -371,13 +402,12 @@ const SHORTS=[
  {n:28,cat:"뷰티",title:"연예인들 성지 윤곽샵 결국 찾아냄",brand:"윤곽관리 전후 · 관리 일기"},
  {n:21,cat:"뷰티",title:"쇼호스트는 하루에 얼마 쓸까?",brand:"소비일기 · 두피 클리닉 · 리프팅 · 안면비대칭 교정"},
  {n:16,cat:"뷰티",title:"웨딩일기",brand:"헤어메이크업 · 드레스 피팅"},
- {n:14,cat:"명품 소개",title:"쇼호스트가 추천하는 명품 가방 뭐 사지?",brand:"셀린느 트리옹프 아바 · 제품 소개"},
  {n:13,cat:"뷰티",title:"청담동 10만원 미만 가성비 메이크업샵",brand:"메이크업 후기"},
  {n:12,cat:"뷰티",title:"추구미가 아이유인 사람은 뭘 바를까요?",brand:"스템세라 톤업크림 · 제품 소개",ver:2},
  {n:10,cat:"명품 소개",title:"쇼호스트가 추천하는 보부상 명품백",brand:"생로랑 루루 · 제품 소개"},
  {n:9,cat:"쇼호스트 일기",title:"명품/패션 신입 쇼호스트의 쇼호 일기 2편",ver:2,brand:"쇼호 일기"},
  {n:6,cat:"뷰티",title:"윤곽관리 받으러 간 날",brand:"관리 일기"},
- {n:7,cat:"쇼호스트 일기",title:"중고명품 신규 셀러의 첫 라이브 일기 1편",ver:2,brand:"라이브 일기"},
+ {n:7,cat:"쇼호스트 일기",title:"패션/명품(주얼리, 가방) 신규 셀러의 첫 라이브 일기 1편",ver:2,brand:"라이브 일기"},
 ];
 
 const PAGE=9, PAGE_URL="https://1964byc2000-star.github.io/showhost/";
